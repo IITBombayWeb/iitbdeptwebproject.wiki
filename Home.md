@@ -1,0 +1,193 @@
+
+***
+
+# Steps to install Drupal 8 IITB Distribution
+
+***
+
+### Documentation Created On: 14th Feb 2019<br/>
+### Documentation Last Updated On: 2nd June 2020<br/>
+
+***
+
+### Operating system : Ubuntu 18.04 (Recommended)<br/>
+### (We have not tested this distribution on other operating systems like Windows, CentOS, Mac and hence we do not support those yet)<br/>
+### Apache Version: Apache/2.4.29 (Ubuntu)<br/>
+### MySQL Version: 5.7 (Recommended)<br/>
+### 	(MySQL 8 is not supported yet)<br/>
+### PHP FPM Version: 7.3 (Recommended)<br/>
+### Composer Version: 1.10.6<br/>
+### Drush Version: 8.3.3<br/>
+### Distribution Release Version: ~8.8.0 (Latest)<br/>
+------------------------------------------------------------------------------------------------
+
+1. Install basic apt packages
+	1. sudo apt-get install zip unzip
+2. Setting up Lamp Installation 
+	1. Follow these links: https://help.ubuntu.com/community/Tasksel
+	2. Using CLI: sudo tasksel install lamp-server
+3. To check Linux version
+	1. lsb_release -a
+4. For Internet connection
+	1. sudo apt-get install w3m
+	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
+5. Please follow link to install PHP FPM and PHP modules
+	1. sudo apt-get update
+	2. sudo apt-get install libapache2-mod-fcgid
+	3. sudo apt-get install software-properties-common python-software-properties
+	4. sudo add-apt-repository -y ppa:ondrej/php
+	5. sudo apt-get update
+	6. sudo apt-get install php7.3 libapache2-mod-php7.3
+	7. sudo apt-get install php7.3{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
+	8. sudo apt-get install php7.3-mcrypt (Not required, mcrypt is not required in PHP 7.2+)
+	9. sudo a2enmod actions fcgid alias proxy_fcgi
+	10. sudo systemctl restart apache2.service
+	11. Note: For php7.4 use php7.4 instead of php7.3
+	12. https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
+6. (Optional) For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
+7. Set FPM using virtual host
+	1. sudo nano /etc/apache2/sites-available/000-default.conf
+		Add this after Document Root
+        ```
+        <Directory /var/www/html>
+            Options -Indexes +FollowSymLinks +MultiViews
+            AllowOverride All
+            Require all granted
+        </Directory>
+
+        <FilesMatch \.php$>
+            # 2.4.10+ can proxy to unix socket
+            SetHandler "proxy:unix:/var/run/php/php7.3-fpm.sock|fcgi://localhost"
+        </FilesMatch>
+        ```
+	2. sudo systemctl restart apache2.service
+	3. Note: Similar Procedure can be followed for setting up php7.4-fpm.Only replace sethandler line with 
+		```
+        SetHandler "proxy:unix:/var/run/php/php7.4-fpm.sock|fcgi://localhost"
+        ```
+	4. In case If fpm service is not running,We might have to start it with
+		1. sudo service php7.x-fpm start
+8. Test FPM using php info function
+	1. cd /var/www/html
+	2. mv index.html index.html.default
+	3. sudo nano index.php 
+		1. Add this:
+    		```
+            <?php
+            	phpinfo();
+            ?>
+            ```
+	4. Change file ownership
+	5. sudo chown user:www-data index.php
+	6. Test index.php, Go to browser in URL type
+ 		1. ip/index.php
+	7. Check PHP Version [Web Server php Version]
+9. To set default PHP version for system use this command:
+	1. sudo update-alternatives --config php
+	2. Enable rewrite module for clean urls
+	3. sudo a2enmod rewrite
+	4. sudo systemctl restart apache2.service
+10. Composer installation
+	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
+	2. cd ~/
+	3. php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+	4. php -r "if (hash_file('sha384', 'composer-setup.php') === 'e0012edf3e80b6978849f5eff0d4b4e4c79ff1609dd1e613307e16318854d24ae64f26d17af3ef0bf7cfb710ca74755a') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+	5. sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+	6. php -r "unlink('composer-setup.php');"
+	7. To check composer version
+		1. composer -V
+	8. For slow composer TCP connections try this
+		1. composer global require hirak/prestissimo (Recommended)
+		2. If this error comes for a user only then do the following Error (Failed to initialize global composer: Composer could not find the config file)
+			1. echo "{}" > /usr/local/bin/composer/composer.json
+				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
+	9. For slow download try this,
+ 		1.composer config --global repo.packagist composer https://packagist.org
+	10. To update global composer dependencies
+		1. composer global update
+11. Drush installation
+	1. composer global require drush/drush:8.*
+	2. sudo nano ~/.bashrc
+		```
+		#path for Drush
+		export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
+		```
+		(Use your own path if needed)
+	3. source ~/.bashrc
+	4. drush --version
+12. Distribution Installation
+	1. Create mysql user for project and give permissions for project database
+		1. Create DB using root.(Only Admin can create this)
+		2. grant all privileges on DBName.* to USERNAME@localhost identified by 'PASSWORD';
+		3. flush privileges;
+	2. cd /var/www/html
+	3. If new VM then change html folder permission
+		1. sudo chown user:www-data html
+		2. sudo chmod -R 755 html
+	4. sudo apt-get install git
+	5. php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
+		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
+		2. (One must have github account for creating token)
+		3. (Projectname can be any custom project name)
+		4. (Get the latest distribution version as mentioned on top of this document)
+		5. (Do not use square brackets when executing command)
+	6. cd projectname
+	7. php7.3 /usr/local/bin/composer update
+	8. If notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”
+	9. Create virtual host config
+	10. cd /etc/apache2/sites-available
+	11. sudo cp 000-default.conf projectname.conf
+	12. sudo nano projectname.conf
+		```
+        ServerName www.projectname.com
+        DocumentRoot /var/www/html/projectname/docroot
+
+        <Directory /var/www/html/projectname/docroot>
+          Options -Indexes +FollowSymLinks +MultiViews
+          AllowOverride All
+          Require all granted
+        </Directory>
+      	```
+	13. sudo a2ensite projectname
+	14. sudo systemctl restart apache2.service
+	15. For accessing this site you may need to make entry in hosts file
+		1. sudo nano /etc/hosts
+	16. cd /var/www/html/projectname
+	17. Site installation requires www-data user to have write permissions to settings.php file, to simplify it just do the following
+		1. sudo chown -R www-data:www-data docroot/
+	18. Create a private files directory 
+		1. sudo mkdir docroot/sites/default/private
+		2. sudo chown -R user:www-data docroot/sites/default/private
+		3. sudo chmod -R 775 docroot/sites/default/private
+		4. sudo chmod -R g+s docroot/sites/default/private
+	19. Access the website on your browser, follow instructions which will be provided and complete installation procedure.
+		1. www.projectname.com
+		2. While installing you will be  asked for DB name, DB username and DB password.
+		3. Finally it will ask for site name, email, admin user name & admin pass
+	20. Add this line in settings.php
+		1. nano docroot/sites/default/settings.php
+			```
+            	$settings['file_private_path'] = 'sites/default/private';
+            ```
+	21. Clear cache of site to take effect
+		1. DRUSH_PHP=/usr/bin/php7.3 drush cr
+	22. After site installation don’t forget to revert ownership (Recommended)
+		1. sudo chown -R user:www-data /var/www/html/projectname/docroot
+13. To install contrib modules
+	1. [Do not use Drush or Drupal UI for contrib modules installation]
+	2. cd /var/www/html/projectname
+	3. composer require “drupal/project:~1.0”
+14. To install custom theme/modules from github repository
+	1. Repository must have composer.json
+	2. Add url in project json
+	3. composer require “username/projectname:dev-master”
+15. To install libraries using package manager (Npm/ Bower)
+	1. php7.3 /usr/localbin/composer config repositories.repo name git repo url
+	2. php7.3 /usr/local/bin/composer require ‘package_manager/library_name:version'
+16. To apply patches for drupal core/contrib modules
+	1. php7.3 /usr/local/bin composer patch-enable
+	2. composer patch-add drupal/modulename "Normal Desc" "patch/modulename/filename.patch"
+	3. chown -R user:user patch/
+	4. composer patch-list - you will see the all patch list composer install (Patch - A "patch file" is a specific kind of file that contains code that is used to modify one or more existing files for a Drupal module. The "patch" command is a Linux command that performs the patching operation.)
+17. Installation process completed! Cheers!
+***
