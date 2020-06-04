@@ -179,6 +179,12 @@
 	3. composer require “drupal/project:~1.0”
 14. To install custom theme/modules from github repository
 	1. Repository must have composer.json
+            We have to add composer.json file in our repo 
+               [ 
+                 "name": "repo_name",
+                 "description": "Short description about repo",
+                 "type": "drupal-theme" or 
+                 "type": "drupal-module" ]
 	2. Add url in project json
 	3. composer require “username/projectname:dev-master”
 15. To install libraries using package manager (Npm/ Bower)
