@@ -1,12 +1,12 @@
 
 ***
 
-# Steps to install Drupal 8 IITB Distribution
+# Steps to install Drupal 9 IITB Distribution
 
 ***
 
 ### Documentation Created On: 14th Feb 2019<br/>
-### Documentation Last Updated On: 2nd June 2020<br/>
+### Documentation Last Updated On: 29th June 2021<br/>
 
 ***
 
@@ -16,9 +16,9 @@
 ### MySQL Version: 5.7 (Recommended)<br/>
 ### 	(MySQL 8 is not supported yet)<br/>
 ### PHP FPM Version: 7.3 (Recommended)<br/>
-### Composer Version: 1.10.6<br/>
+### Composer Version: 2.1.3<br/>
 ### Drush Version: 8.3.3<br/>
-### Distribution Release Version: ~8.8.0 (Latest)<br/>
+### Distribution Release Version: ~9.2.0 (Latest)<br/>
 ------------------------------------------------------------------------------------------------
 
 1. Install basic apt packages
@@ -96,12 +96,12 @@
 	6. php -r "unlink('composer-setup.php');"
 	7. To check composer version
 		1. composer -V
-	8. For slow composer TCP connections try this
-		1. composer global require hirak/prestissimo (Recommended)
+	8. For slow composer TCP connections try this [Not recommended for composer 2 and Drupal 9 release]
+		1. composer global require hirak/prestissimo
 		2. If this error comes for a user only then do the following Error (Failed to initialize global composer: Composer could not find the config file)
 			1. echo "{}" > /usr/local/bin/composer/composer.json
 				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
-	9. For slow download try this,
+	9. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
  		1.composer config --global repo.packagist composer https://packagist.org
 	10. To update global composer dependencies
 		1. composer global update
