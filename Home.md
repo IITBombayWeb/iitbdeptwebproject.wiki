@@ -102,8 +102,8 @@
 			1. echo "{}" > /usr/local/bin/composer/composer.json
 				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
 	9. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
- 		1.composer config --global repo.packagist composer https://packagist.org
-	10. To update global composer dependencies
+		1.composer config --global repo.packagist composer https://packagist.org
+	10. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
 		1. composer global update
 11. Drush installation
 	1. composer global require drush/drush:8.*
