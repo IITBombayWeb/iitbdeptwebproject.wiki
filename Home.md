@@ -96,14 +96,16 @@
 	6. php -r "unlink('composer-setup.php');"
 	7. To check composer version
 		1. composer -V
-	8. For slow composer TCP connections try this [Not recommended for composer 2 and Drupal 9 release]
+        8. Using composer form other users, If you get this error (The HOME or COMPOSER_HOME environment variable must be set for composer to run correctly) Then only run the command below
+                1. export COMPOSER_HOME="$HOME/.config/composer";
+	9. For slow composer TCP connections try this [Not recommended for composer 2 and Drupal 9 release]
 		1. composer global require hirak/prestissimo
 		2. If this error comes for a user only then do the following Error (Failed to initialize global composer: Composer could not find the config file)
 			1. echo "{}" > /usr/local/bin/composer/composer.json
 				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
-	9. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
+	10. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
 		1.composer config --global repo.packagist composer https://packagist.org
-	10. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
+	11. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
 		1. composer global update
 11. Drush installation
 	1. composer global require drush/drush:8.*
