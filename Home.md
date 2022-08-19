@@ -38,7 +38,7 @@
 	4. sudo add-apt-repository -y ppa:ondrej/php
 	5. sudo apt-get update
 	6. sudo apt-get install php7.3 libapache2-mod-php7.3
-	7. sudo apt-get install php7.3{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
+	7. sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
 	8. sudo apt-get install php7.3-mcrypt (Not required, mcrypt is not required in PHP 7.2+)
 	9. sudo a2enmod actions fcgid alias proxy_fcgi
 	10. sudo systemctl restart apache2.service
