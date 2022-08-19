@@ -78,7 +78,9 @@
             ?>
             ```
 	4. Change file ownership
-	5. sudo chown user:www-data index.php
+    	```
+         sudo chown user:www-data index.php
+        ```
 	6. Test index.php, Go to browser in URL type
  		1. ip/index.php
 	7. Check PHP Version [Web Server php Version]
