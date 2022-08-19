@@ -69,7 +69,7 @@
 		1. sudo service php7.x-fpm start
 8. Test FPM using php info function
 	1. cd /var/www/html
-	2. mv index.html index.html.default
+	2. sudo mv index.html index.html.default
 	3. sudo nano index.php 
 		1. Add this:
     		```
