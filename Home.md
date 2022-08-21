@@ -31,7 +31,7 @@
 4. For Internet connection
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
-5. Please follow link to install PHP FPM and PHP modules
+5. Please follow link to install PHP, FPM, and PHP modules
 	1. Install basic packages
         ```
         sudo apt-get update
