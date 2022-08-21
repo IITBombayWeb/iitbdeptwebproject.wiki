@@ -37,21 +37,23 @@
         sudo apt-get update
         sudo apt-get install libapache2-mod-fcgid software-properties-common python-software-properties
         ```
-	4. Install PHP
+	2. Install PHP
         ```
         sudo add-apt-repository -y ppa:ondrej/php
         sudo apt-get update
         sudo apt-get install php7.3 libapache2-mod-php7.3
         sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
         ```
-	8. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
+	3. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
         ```
         sudo apt-get install php7.3-mcrypt 
         ```
-	9. sudo a2enmod actions fcgid alias proxy_fcgi
-	10. sudo systemctl restart apache2.service
-	11. Note: For php7.4 use php7.4 instead of php7.3
-        12. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
+	4. Setup PHP and restart Apache service 
+        ```
+        sudo a2enmod actions fcgid alias proxy_fcgi
+        sudo systemctl restart apache2.service
+        ``` 
+	11. Note: For php7.4 use php7.4 instead of php7.3. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
 6. (Optional) For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
 7. Set FPM using virtual host
 	1. sudo nano /etc/apache2/sites-available/000-default.conf
