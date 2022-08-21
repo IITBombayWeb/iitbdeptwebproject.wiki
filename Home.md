@@ -32,14 +32,18 @@
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
 5. Please follow link to install PHP FPM and PHP modules
-	1. Install packages via apt
+	1. Install basic packages
         ```
         sudo apt-get update
         sudo apt-get install libapache2-mod-fcgid software-properties-common python-software-properties
         ```
-	4. sudo add-apt-repository -y ppa:ondrej/php
-	5. sudo apt-get update
-	6. sudo apt-get install php7.3 libapache2-mod-php7.3
+	4. Install PHP
+        ```
+        sudo add-apt-repository -y ppa:ondrej/php
+        sudo apt-get update
+        sudo apt-get install php7.3 libapache2-mod-php7.3
+        sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
+        ```
 	7. sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
 	8. sudo apt-get install php7.3-mcrypt (Not required, mcrypt is not required in PHP 7.2+)
 	9. sudo a2enmod actions fcgid alias proxy_fcgi
