@@ -32,9 +32,11 @@
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
 5. Please follow link to install PHP FPM and PHP modules
-	1. sudo apt-get update
-	2. sudo apt-get install libapache2-mod-fcgid
-	3. sudo apt-get install software-properties-common python-software-properties
+	1. Install packages via apt
+        ```
+        sudo apt-get update
+        sudo apt-get install libapache2-mod-fcgid software-properties-common python-software-properties
+        ```
 	4. sudo add-apt-repository -y ppa:ondrej/php
 	5. sudo apt-get update
 	6. sudo apt-get install php7.3 libapache2-mod-php7.3
