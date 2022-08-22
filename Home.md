@@ -136,7 +136,7 @@
 		3. flush privileges;
 	2. cd /var/www/html
 	3. If new VM then change html folder permission
-		1. sudo chown user:www-data html
+		1. sudo chown $USER:www-data html
 		2. sudo chmod -R 755 html
 	4. sudo apt-get install git
 	5. php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
