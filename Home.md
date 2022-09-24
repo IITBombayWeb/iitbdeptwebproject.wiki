@@ -44,6 +44,12 @@
         sudo apt-get install php7.3 libapache2-mod-php7.3
         sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
         ```
+        Version 8.1
+        ```
+        sudo apt update
+        sudo apt install php8.1 libapache2-mod-php8.1
+        sudo apt install php8.1-{fpm,cli,common,curl,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
+        ```
 	3. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
         ```
         sudo apt-get install php7.3-mcrypt 
