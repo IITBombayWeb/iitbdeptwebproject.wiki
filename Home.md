@@ -18,7 +18,7 @@
 ### PHP FPM Version: 7.3 (Recommended)<br/>
 ### Composer Version: 2.1.3<br/>
 ### Drush Version: 8.3.3<br/>
-### Distribution Release Version: ~9.2.0 (Latest)<br/>
+### Distribution Release Version: ~9.3.0 (Latest)<br/>
 ------------------------------------------------------------------------------------------------
 
 1. Install basic apt packages
@@ -56,7 +56,7 @@
         ```
 	4. Setup PHP and restart Apache service 
         ```
-        sudo a2enmod actions fcgid alias proxy_fcgi
+        sudo a2enmod actions fcgid alias proxy_fcgi rewrite setenvif php8.1
         sudo systemctl restart apache2.service
         ``` 
 	11. Note: For php7.4 use php7.4 instead of php7.3. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
