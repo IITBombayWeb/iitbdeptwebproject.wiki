@@ -189,7 +189,7 @@ The above modification is for testing only on the local machine.
 	1. While installing you will be  asked for DB name, DB username and DB password.
 	3. Finally it will ask for site name, email, admin user name & admin pass
 
-8. Edit docroot/sites/default/settings.php. Add the following line in settings.php
+8. Edit /var/www/html/[projectname]/docroot/sites/default/settings.php. Add the following line in settings.php
 ```
             $settings['file_private_path'] = 'sites/default/private';
 ```
