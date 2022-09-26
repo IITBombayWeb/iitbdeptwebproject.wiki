@@ -10,7 +10,7 @@
 
 ***
 
-### Operating system : Ubuntu 18.04 (Recommended)<br/>
+### Operating system : Ubuntu 22.04 (Recommended)<br/>
 ### (We have not tested this distribution on other operating systems like Windows, CentOS, Mac and hence we do not support those yet)<br/>
 ### Apache Version: Apache/2.4.29 (Ubuntu)<br/>
 ### MySQL Version: 5.7 (Recommended)<br/>
