@@ -185,11 +185,15 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 3. Install IITB project
 ```
   composer create-project iitbombayweb/iitbdeptwebproject [projectname] [drupal distribution version]
-  cd [projectname]
-  composer update
 ```
-projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command. During update, if notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”.
-
+projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command. 
+4. Adjust the installation
+```
+cd [projectname]
+composer update
+sudo chown -R www-data:www-data docroot/
+```
+During update, if notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”.
 4. Create virtual host config
 ```
 cd /etc/apache2/sites-available
