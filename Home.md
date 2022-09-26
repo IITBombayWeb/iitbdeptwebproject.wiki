@@ -117,40 +117,6 @@ sudo apt install composer
 ```
 composer global require drush/drush
 ```
-3. [old ignore] Set path for drush sudo nano ~/.bashrc
-```
-export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
-``` 
-10. [old ignore] Composer installation
-	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
-	2. cd ~/
-	3. php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
-	4. php -r "if (hash_file('sha384', 'composer-setup.php') === 'e0012edf3e80b6978849f5eff0d4b4e4c79ff1609dd1e613307e16318854d24ae64f26d17af3ef0bf7cfb710ca74755a') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
-	5. sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
-	6. php -r "unlink('composer-setup.php');"
-	7. To check composer version
-		1. composer -V
-        8. Using composer form other users, If you get this error (The HOME or COMPOSER_HOME environment variable must be set for composer to run correctly) Then only run the command below
-                1. export COMPOSER_HOME="$HOME/.config/composer";
-	9. For slow composer TCP connections try this [Not recommended for composer 2 and Drupal 9 release]
-		1. composer global require hirak/prestissimo
-		2. If this error comes for a user only then do the following Error (Failed to initialize global composer: Composer could not find the config file)
-			1. echo "{}" > /usr/local/bin/composer/composer.json
-				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
-	10. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
-		1.composer config --global repo.packagist composer https://packagist.org
-	11. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
-		1. composer global update
-11. [old ignore]Drush installation
-	1. composer global require drush/drush:8.*
-	2. sudo nano ~/.bashrc
-		```
-		#path for Drush
-		export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
-		```
-		(Use your own path if needed)
-	3. source ~/.bashrc
-	4. drush --version
 
 ## Druapl+IITB theme installation
 
@@ -325,4 +291,40 @@ Installation process completed! Cheers!
 	2. Enable rewrite module for clean urls
 	3. sudo a2enmod rewrite
 	4. sudo systemctl restart apache2.service
+
+
+3. [old ignore] Set path for drush sudo nano ~/.bashrc
+```
+export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
+``` 
+10. [old ignore] Composer installation
+	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
+	2. cd ~/
+	3. php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+	4. php -r "if (hash_file('sha384', 'composer-setup.php') === 'e0012edf3e80b6978849f5eff0d4b4e4c79ff1609dd1e613307e16318854d24ae64f26d17af3ef0bf7cfb710ca74755a') { echo 'Installer verified'; } else { echo 'Installer corrupt'; unlink('composer-setup.php'); } echo PHP_EOL;"
+	5. sudo php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+	6. php -r "unlink('composer-setup.php');"
+	7. To check composer version
+		1. composer -V
+        8. Using composer form other users, If you get this error (The HOME or COMPOSER_HOME environment variable must be set for composer to run correctly) Then only run the command below
+                1. export COMPOSER_HOME="$HOME/.config/composer";
+	9. For slow composer TCP connections try this [Not recommended for composer 2 and Drupal 9 release]
+		1. composer global require hirak/prestissimo
+		2. If this error comes for a user only then do the following Error (Failed to initialize global composer: Composer could not find the config file)
+			1. echo "{}" > /usr/local/bin/composer/composer.json
+				(composer.json path could be different like ~/.config/composer/compose.json OR ~/.composer/composer.json)
+	10. For slow download try this, [Not recommended for composer 2 and Drupal 9 release]
+		1.composer config --global repo.packagist composer https://packagist.org
+	11. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
+		1. composer global update
+11. [old ignore]Drush installation
+	1. composer global require drush/drush:8.*
+	2. sudo nano ~/.bashrc
+		```
+		#path for Drush
+		export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
+		```
+		(Use your own path if needed)
+	3. source ~/.bashrc
+	4. drush --version
 ***
