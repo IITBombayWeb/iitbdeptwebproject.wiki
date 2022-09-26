@@ -204,44 +204,6 @@ sudo chown -R user:www-data /var/www/html/projectname/docroot
 ```
 Installation process completed! Cheers!
 
-4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
-		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
-		2. (One must have github account for creating token)
-		3. (Projectname can be any custom project name)
-		4. (Get the latest distribution version as mentioned on top of this document)
-		5. (Do not use square brackets when executing command)
-	6. cd projectname
-	7. php7.3 /usr/local/bin/composer update
-	8. If notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”
-	9. Create virtual host config
-	10. cd /etc/apache2/sites-available
-	11. sudo cp 000-default.conf projectname.conf
-	12. sudo nano projectname.conf
-		```
-        ServerName www.projectname.com
-        DocumentRoot /var/www/html/projectname/docroot
-
-        <Directory /var/www/html/projectname/docroot>
-          Options -Indexes +FollowSymLinks +MultiViews
-          AllowOverride All
-          Require all granted
-        </Directory>
-      	```
-	13. sudo a2ensite projectname
-	14. sudo systemctl restart apache2.service
-	15. For accessing this site you may need to make entry in hosts file
-		1. sudo nano /etc/hosts
-	16. cd /var/www/html/projectname
-	17. Site installation requires www-data user to have write permissions to settings.php file, to simplify it just do the following
-		1. sudo chown -R www-data:www-data docroot/
-	18. Create a private files directory 
-		1. sudo mkdir docroot/sites/default/private
-		2. sudo chown -R user:www-data docroot/sites/default/private
-		3. sudo chmod -R 775 docroot/sites/default/private
-		4. sudo chmod -R g+s docroot/sites/default/private
-	19. 
-
-
 # Supporting commands
 
 13. To install contrib modules
@@ -327,4 +289,43 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 		(Use your own path if needed)
 	3. source ~/.bashrc
 	4. drush --version
+
+
+
+4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
+		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
+		2. (One must have github account for creating token)
+		3. (Projectname can be any custom project name)
+		4. (Get the latest distribution version as mentioned on top of this document)
+		5. (Do not use square brackets when executing command)
+	6. cd projectname
+	7. php7.3 /usr/local/bin/composer update
+	8. If notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”
+	9. Create virtual host config
+	10. cd /etc/apache2/sites-available
+	11. sudo cp 000-default.conf projectname.conf
+	12. sudo nano projectname.conf
+		```
+        ServerName www.projectname.com
+        DocumentRoot /var/www/html/projectname/docroot
+
+        <Directory /var/www/html/projectname/docroot>
+          Options -Indexes +FollowSymLinks +MultiViews
+          AllowOverride All
+          Require all granted
+        </Directory>
+      	```
+	13. sudo a2ensite projectname
+	14. sudo systemctl restart apache2.service
+	15. For accessing this site you may need to make entry in hosts file
+		1. sudo nano /etc/hosts
+	16. cd /var/www/html/projectname
+	17. Site installation requires www-data user to have write permissions to settings.php file, to simplify it just do the following
+		1. sudo chown -R www-data:www-data docroot/
+	18. Create a private files directory 
+		1. sudo mkdir docroot/sites/default/private
+		2. sudo chown -R user:www-data docroot/sites/default/private
+		3. sudo chmod -R 775 docroot/sites/default/private
+		4. sudo chmod -R g+s docroot/sites/default/private
+	19. 
 ***
