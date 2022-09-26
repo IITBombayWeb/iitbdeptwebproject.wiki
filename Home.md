@@ -74,7 +74,7 @@
 
         <FilesMatch \.php$>
             # 2.4.10+ can proxy to unix socket
-            SetHandler "proxy:unix:/var/run/php/php7.3-fpm.sock|fcgi://localhost"
+            SetHandler "proxy:unix:/var/run/php/php8.1-fpm.sock|fcgi://localhost"
         </FilesMatch>
         ```
 	2. sudo systemctl restart apache2.service
