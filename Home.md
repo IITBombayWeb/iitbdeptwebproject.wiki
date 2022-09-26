@@ -77,7 +77,10 @@
             SetHandler "proxy:unix:/var/run/php/php8.1-fpm.sock|fcgi://localhost"
         </FilesMatch>
         ```
-	2. sudo systemctl restart apache2.service
+	2. Restart apache
+        ```
+        sudo systemctl restart apache2.service
+        ```
 	3. Note: Similar Procedure can be followed for setting up phpX.Y-fpm. Only replace sethandler line with 
         ```
         SetHandler "proxy:unix:/var/run/php/phpX.Y-fpm.sock|fcgi://localhost"
