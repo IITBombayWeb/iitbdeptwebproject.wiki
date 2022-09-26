@@ -31,7 +31,7 @@
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
 
-## Installing Aapache, PhP, and MySQL on Linux (LAMP) 
+## Installing Apache, PhP, and MySQL on Linux (LAMP) 
 
 1. Please follow link to install PHP, FPM, and PHP modules
 	1. Install basic packages
