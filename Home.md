@@ -141,6 +141,7 @@ projectname can be any custom project name. Get the latest drupal distribution v
 ```
 cd [projectname]
 composer update
+cp docroot/sites/default/default.settings.php docroot/sites/default/settings.php
 sudo chown -R www-data:www-data docroot/
 sudo mkdir docroot/sites/default/private
 sudo chown -R $USER:www-data docroot/sites/default/private
