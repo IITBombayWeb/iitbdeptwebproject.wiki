@@ -101,7 +101,7 @@
 	1. Move existing index.html 
         ```
         cd /var/www/html
-	sudo mv index.html index.html.default
+        sudo mv index.html index.html.default
         ```
 	2. Start editing new index.php
         ```
