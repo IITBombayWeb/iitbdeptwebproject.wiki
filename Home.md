@@ -189,16 +189,15 @@ The above modification is for testing only on the local machine.
 	1. While installing you will be  asked for DB name, DB username and DB password.
 	3. Finally it will ask for site name, email, admin user name & admin pass
 
-8. Add this line in settings.php
-	1. nano docroot/sites/default/settings.php
-	```
+8. Edit docroot/sites/default/settings.php. Add the following line in settings.php
+```
             $settings['file_private_path'] = 'sites/default/private';
-        ```
-	2. Clear cache of site to take effect
-	```
-	    drush cr
-	```
-9. After site installation don’t forget to revert ownership (Recommended)
+```
+Clear cache of site to take effect
+```
+   drush cr
+```
+9. (Recomnended) After site installation don’t forget to revert ownership
 ```
 sudo chown -R user:www-data /var/www/html/projectname/docroot
 ```
