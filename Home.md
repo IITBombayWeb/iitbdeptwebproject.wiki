@@ -20,7 +20,7 @@
 ### Drush Version: 8.3.3<br/>
 ### Distribution Release Version: ~9.3.0 (Latest)<br/>
 ------------------------------------------------------------------------------------------------
-# Installing Aapache, PhP, and MySQL on Linux (LAMP) 
+## Installing Aapache, PhP, and MySQL on Linux (LAMP) 
 
 1. Install basic apt packages
    ```
@@ -110,6 +110,9 @@
 	2. Enable rewrite module for clean urls
 	3. sudo a2enmod rewrite
 	4. sudo systemctl restart apache2.service
+
+# Installing Composer and Drush (Supporting for tools of drupal)
+
 10. Composer installation
 	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
 	2. cd ~/
