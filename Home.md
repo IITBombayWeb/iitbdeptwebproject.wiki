@@ -195,16 +195,16 @@ projectname can be any custom project name. Get the latest drupal distribution v
 cd /etc/apache2/sites-available
 sudo cp 000-default.conf projectname.conf
 ```
-Create [projectname].conf 
+Edit [projectname].conf 
 ```
 sudo nano projectname.conf
 ```
-Add the following code
+Add the following code. You need to add ServerName line. But, edit the DocumentRoot line and Directory line.
 ```
-        ServerName www.projectname.com
-        DocumentRoot /var/www/html/projectname/docroot
+        ServerName www.[projectname].com
+        DocumentRoot /var/www/html/[projectname]/docroot
 
-        <Directory /var/www/html/projectname/docroot>
+        <Directory /var/www/html/[projectname]/docroot>
           Options -Indexes +FollowSymLinks +MultiViews
           AllowOverride All
           Require all granted
