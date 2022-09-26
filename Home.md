@@ -232,7 +232,7 @@ sudo nano /etc/hosts
 ````
 Insert the following code in the file
 ```
-172.0.1.1 www.[projectname].com
+127.0.1.1 www.[projectname].com
 ```
 The above modification is for testing only on the local machine.
 
@@ -284,6 +284,9 @@ The above modification is for testing only on the local machine.
 		1. DRUSH_PHP=/usr/bin/php7.3 drush cr
 	22. After site installation don’t forget to revert ownership (Recommended)
 		1. sudo chown -R user:www-data /var/www/html/projectname/docroot
+
+# Supporting commands
+
 13. To install contrib modules
 	1. [Do not use Drush or Drupal UI for contrib modules installation]
 	2. cd /var/www/html/projectname
