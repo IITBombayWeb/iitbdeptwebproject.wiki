@@ -219,7 +219,7 @@ sudo systemctl restart apache2
 ```
 sudo nano /etc/hosts
 ````
-Insert line in the file
+Insert the following code in the file
 ```
 172.0.1.1 www.[projectname].com
 ```
