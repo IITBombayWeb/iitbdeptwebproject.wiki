@@ -187,6 +187,7 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
   composer create-project iitbombayweb/iitbdeptwebproject [projectname] [drupal distribution version]
 ```
 projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command. 
+
 4. Adjust the installation
 ```
 cd [projectname]
@@ -194,7 +195,8 @@ composer update
 sudo chown -R www-data:www-data docroot/
 ```
 During update, if notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”.
-4. Create virtual host config
+
+5. Create virtual host config
 ```
 cd /etc/apache2/sites-available
 sudo cp 000-default.conf projectname.conf
@@ -214,6 +216,7 @@ Add the following code. You need to add ServerName line. But, edit the DocumentR
           Require all granted
         </Directory>
 ```
+
 5. Enable the website in apache2
 ```
 sudo a2ensite [projectname]
