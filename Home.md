@@ -180,7 +180,11 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 		1. cd /var/www/
 		2. sudo chown $USER:www-data html
 		3. sudo chmod -R 755 HTML
-		4. cd html
+		4. cd HTML
+        3. Install IITB project
+        ```
+        composer create-project iitbombayweb/iitbdeptwebproject [projectname] [drupal distribution version]
+        ```
 	3. php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
 		2. (One must have github account for creating token)
