@@ -23,7 +23,7 @@
 ## Basic setup
 1. Install basic apt packages
    ```
-   sudo apt install zip unzip
+   sudo apt install git zip unzip
    ```
 2. To check Linux version
 	1. lsb_release -a
