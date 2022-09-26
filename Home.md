@@ -99,14 +99,14 @@
 		1. sudo service php8.1-fpm start
 8. Test FPM using php info function
 	1. Move existing index.html 
-        '''
+        ```
         cd /var/www/html
 	sudo mv index.html index.html.default
-        '''
+        ```
 	3. Start editing new index.php
-        '''
+        ```
          sudo nano index.php 
-        '''
+        ```
 		1. Add this:
     		```
             <?php
