@@ -51,7 +51,7 @@
         sudo a2enconf php8.1-fpm
         sudo systemctl restart apache2
         ```
-2. For Mysql Secure Installation follow this link https://linuxhint.com/install-mysql-on-ubuntu-22-04/
+2. For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
 
 3. [old ignore] Setting up Lamp Installation
 	1. Follow these links: https://help.ubuntu.com/community/Tasksel
