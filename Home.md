@@ -138,7 +138,7 @@ composer global require drush/drush
 ```
 export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 ``` 
-10.[old ignore] Composer installation
+10. [old ignore] Composer installation
 	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
 	2. cd ~/
 	3. php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
@@ -180,7 +180,6 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 	3. If new VM then change html folder permission
 		1. sudo chown $USER:www-data html
 		2. sudo chmod -R 755 html
-	4. sudo apt-get install git
 	5. php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
 		2. (One must have github account for creating token)
