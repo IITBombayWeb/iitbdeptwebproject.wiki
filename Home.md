@@ -51,6 +51,7 @@
 	3. Setup PHP and restart Apache service 
         ```
         sudo a2enmod actions fcgid alias proxy_fcgi rewrite setenvif php8.1
+        a2enconf php8.1-fpm
         sudo systemctl restart apache2.service
         ```
  	4. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
