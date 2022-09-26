@@ -12,12 +12,11 @@
 
 ### Operating system : Ubuntu 22.04 (Recommended)<br/>
 ### (We have not tested this distribution on other operating systems like Windows, CentOS, Mac and hence we do not support those yet)<br/>
-### Apache Version: Apache/2.4.29 (Ubuntu)<br/>
-### MySQL Version: 5.7 (Recommended)<br/>
-### 	(MySQL 8 is not supported yet)<br/>
+### Apache Version: Apache/2.4.52 (Ubuntu)<br/>
+### MySQL Version: 8.0.30 (Recommended)<br/>
 ### PHP FPM Version: 7.3 (Recommended)<br/>
-### Composer Version: 2.1.3<br/>
-### Drush Version: 8.3.3<br/>
+### Composer Version: 2.2.6<br/>
+### Drush Version: 8.4.11<br/>
 ### Distribution Release Version: ~9.3.0 (Latest)<br/>
 ------------------------------------------------------------------------------------------------
 ## Basic setup
