@@ -107,11 +107,6 @@
         ```
 	6. Test index.php, Go to URL http://localhost/index.php
 	7. Check PHP Version [Web Server php Version]
-3. [old ignore] To set default PHP version for system use this command:
-	1. sudo update-alternatives --config php
-	2. Enable rewrite module for clean urls
-	3. sudo a2enmod rewrite
-	4. sudo systemctl restart apache2.service
 
 # Installing Composer and Drush (Supporting for tools of drupal)
 1. Install composer
@@ -325,4 +320,9 @@ Installation process completed! Cheers!
         ```
 5. [old ignore] For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
 
+3. [old ignore] To set default PHP version for system use this command:
+	1. sudo update-alternatives --config php
+	2. Enable rewrite module for clean urls
+	3. sudo a2enmod rewrite
+	4. sudo systemctl restart apache2.service
 ***
