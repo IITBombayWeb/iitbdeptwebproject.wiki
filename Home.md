@@ -38,7 +38,7 @@
 	1. Install basic packages
         ```
         sudo apt update
-        sudo apt install libapache2-mod-fcgid software-properties-common python-software-properties
+        sudo apt install libapache2-mod-fcgid software-properties-common
         ```
 	2. Install PHP
         Version 8.1
