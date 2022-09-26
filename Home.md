@@ -97,7 +97,7 @@
         ```
 	4. In case If fpm service is not running,We might have to start it with
 		1. sudo service php8.1-fpm start
-8. Test FPM using php info function
+2. Test FPM using php info function
 	1. Move existing index.html 
         ```
         cd /var/www/html
@@ -117,10 +117,9 @@
     	```
          sudo chown $USER:www-data index.php
         ```
-	6. Test index.php, Go to browser in URL type
- 		1. http://localhost/index.php
+	6. Test index.php, Go to URL http://localhost/index.php
 	7. Check PHP Version [Web Server php Version]
-9. To set default PHP version for system use this command:
+3. [old ignore] To set default PHP version for system use this command:
 	1. sudo update-alternatives --config php
 	2. Enable rewrite module for clean urls
 	3. sudo a2enmod rewrite
