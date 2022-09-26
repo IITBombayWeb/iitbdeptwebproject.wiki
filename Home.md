@@ -240,6 +240,21 @@ The above modification is for testing only on the local machine.
 	1. While installing you will be  asked for DB name, DB username and DB password.
 	3. Finally it will ask for site name, email, admin user name & admin pass
 
+8. Add this line in settings.php
+	1. nano docroot/sites/default/settings.php
+	```
+            $settings['file_private_path'] = 'sites/default/private';
+        ```
+	2. Clear cache of site to take effect
+	```
+	    drush cr
+	```
+9. After site installation don’t forget to revert ownership (Recommended)
+```
+sudo chown -R user:www-data /var/www/html/projectname/docroot
+```
+Installation process completed! Cheers!
+
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
 		2. (One must have github account for creating token)
@@ -276,15 +291,7 @@ The above modification is for testing only on the local machine.
 		3. sudo chmod -R 775 docroot/sites/default/private
 		4. sudo chmod -R g+s docroot/sites/default/private
 	19. 
-	20. Add this line in settings.php
-		1. nano docroot/sites/default/settings.php
-			```
-            	$settings['file_private_path'] = 'sites/default/private';
-            ```
-	21. Clear cache of site to take effect
-		1. DRUSH_PHP=/usr/bin/php7.3 drush cr
-	22. After site installation don’t forget to revert ownership (Recommended)
-		1. sudo chown -R user:www-data /var/www/html/projectname/docroot
+
 
 # Supporting commands
 
@@ -310,5 +317,5 @@ The above modification is for testing only on the local machine.
 	2. composer patch-add drupal/modulename "Normal Desc" "patch/modulename/filename.patch"
 	3. chown -R user:user patch/
 	4. composer patch-list - you will see the all patch list composer install (Patch - A "patch file" is a specific kind of file that contains code that is used to modify one or more existing files for a Drupal module. The "patch" command is a Linux command that performs the patching operation.)
-17. Installation process completed! Cheers!
+17. 
 ***
