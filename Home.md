@@ -51,7 +51,7 @@
         sudo a2enconf php8.1-fpm
         sudo systemctl restart apache2
         ```
-2. For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
+2. Mysql installation needs some care. For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
 
 3. [old ignore] Setting up Lamp Installation
 	1. Follow these links: https://help.ubuntu.com/community/Tasksel
@@ -72,7 +72,7 @@
 
 ## Configure apache for PHP
 
-7. Set FPM using virtual host
+1. Set FPM using virtual host
 	1. sudo nano /etc/apache2/sites-available/000-default.conf
 		Add this after Document Root
         ```
@@ -89,7 +89,7 @@
         ```
 	2. Restart apache
         ```
-        sudo systemctl restart apache2.service
+        sudo systemctl restart apache2
         ```
 	3. Note: Similar Procedure can be followed for setting up phpX.Y-fpm. Only replace sethandler line with 
         ```
@@ -98,9 +98,15 @@
 	4. In case If fpm service is not running,We might have to start it with
 		1. sudo service php8.1-fpm start
 8. Test FPM using php info function
-	1. cd /var/www/html
-	2. sudo mv index.html index.html.default
-	3. sudo nano index.php 
+	1. Move existing index.html 
+        '''
+        cd /var/www/html
+	sudo mv index.html index.html.default
+        '''
+	3. Start editing new index.php
+        '''
+         sudo nano index.php 
+        '''
 		1. Add this:
     		```
             <?php
