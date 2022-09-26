@@ -172,14 +172,15 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 ## Druapl+IITB theme installation
 
 12. Distribution Installation
-	1. Create mysql user for project and give permissions for project database
+	1. [old ignore] Create mysql user for project and give permissions for project database
 		1. Create DB using root.(Only Admin can create this)
 		2. grant all privileges on DBName.* to USERNAME@localhost identified by 'PASSWORD';
 		3. flush privileges;
-	2. cd /var/www/html
-	3. If new VM then change html folder permission
-		1. sudo chown $USER:www-data html
-		2. sudo chmod -R 755 html
+	2. If new VM then change html folder permission
+		1. cd /var/www/
+		2. sudo chown $USER:www-data html
+		3. sudo chmod -R 755 html
+                4. cd html
 	5. php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
 		2. (One must have github account for creating token)
