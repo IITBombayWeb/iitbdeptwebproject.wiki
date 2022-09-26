@@ -99,7 +99,7 @@
             ```
 	4. Change file ownership
     	```
-         sudo chown user:www-data index.php
+         sudo chown $USER:www-data index.php
         ```
 	6. Test index.php, Go to browser in URL type
  		1. ip/index.php
