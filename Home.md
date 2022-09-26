@@ -188,7 +188,28 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
   cd [projectname]
   composer update
 ```
-projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command
+projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command. During update, if notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”.
+
+4. Create virtual host config
+```
+cd /etc/apache2/sites-available
+sudo cp 000-default.conf projectname.conf
+```
+Create [projectname].conf 
+```
+sudo nano projectname.conf
+```
+Add the following code
+```
+        ServerName www.projectname.com
+        DocumentRoot /var/www/html/projectname/docroot
+
+        <Directory /var/www/html/projectname/docroot>
+          Options -Indexes +FollowSymLinks +MultiViews
+          AllowOverride All
+          Require all granted
+        </Directory>
+```
 
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
