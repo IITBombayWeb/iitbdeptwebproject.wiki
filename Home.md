@@ -213,6 +213,7 @@ Add the following code. You need to add ServerName line. But, edit the DocumentR
 5. Enable the website in apache2
 ```
 sudo a2ensite [projectname]
+sudo systemctl restart apache2
 ```
 
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
