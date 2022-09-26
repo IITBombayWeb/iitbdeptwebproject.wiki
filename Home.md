@@ -195,6 +195,7 @@ The above modification is for testing only on the local machine.
 ```
 Clear cache of site to take effect
 ```
+   cd /var/www/html/[projectname]/
    drush cr
 ```
 9. (Recomnended) After site installation don’t forget to revert ownership
