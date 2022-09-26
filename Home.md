@@ -118,7 +118,7 @@
          sudo chown $USER:www-data index.php
         ```
 	6. Test index.php, Go to browser in URL type
- 		1. ip/index.php
+ 		1. http://localhost/index.php
 	7. Check PHP Version [Web Server php Version]
 9. To set default PHP version for system use this command:
 	1. sudo update-alternatives --config php
