@@ -36,8 +36,8 @@
 5. Please follow link to install PHP, FPM, and PHP modules
 	1. Install basic packages
         ```
-        sudo apt-get update
-        sudo apt-get install libapache2-mod-fcgid software-properties-common python-software-properties
+        sudo apt update
+        sudo apt install libapache2-mod-fcgid software-properties-common python-software-properties
         ```
 	2. Install PHP
         Version 8.1
@@ -47,7 +47,7 @@
         ```
 	3. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
         ```
-        sudo apt-get install php7.3-mcrypt 
+        sudo apt install php7.3-mcrypt 
         ```
 	4. Setup PHP and restart Apache service 
         ```
