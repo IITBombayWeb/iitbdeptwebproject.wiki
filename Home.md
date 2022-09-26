@@ -210,6 +210,10 @@ Add the following code. You need to add ServerName line. But, edit the DocumentR
           Require all granted
         </Directory>
 ```
+5. Enable the website in apache2
+```
+sudo a2ensite [projectname]
+```
 
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
