@@ -215,6 +215,15 @@ Add the following code. You need to add ServerName line. But, edit the DocumentR
 sudo a2ensite [projectname]
 sudo systemctl restart apache2
 ```
+6. For accessing this site you may need to make entry in hosts file
+```
+sudo nano /etc/hosts
+````
+Insert line in the file
+```
+172.0.1.1 www.[projectname].com
+```
+The above modification is for testing only on the local machine.
 
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
