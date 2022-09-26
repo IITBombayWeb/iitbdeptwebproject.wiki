@@ -27,7 +27,7 @@
    ```
 2. To check Linux version
 	1. lsb_release -a
-3. For Internet connection
+3. For Internet connection (if working on a server without internet)
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
 
@@ -52,23 +52,6 @@
         sudo systemctl restart apache2
         ```
 2. Mysql installation needs some care. For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
-
-3. [old ignore] Setting up Lamp Installation
-	1. Follow these links: https://help.ubuntu.com/community/Tasksel
-	2. Using CLI: sudo tasksel install lamp-server
-4. [old ignore] Old PHP instructions
- 	1. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
-        ```
-        sudo apt install php7.3-mcrypt 
-        ```
-	2. Note: For php7.4 use php7.4 instead of php7.3. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
-        ```
-        sudo add-apt-repository -y ppa:ondrej/php
-        sudo apt-get update
-        sudo apt-get install php7.3 libapache2-mod-php7.3
-        sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
-        ```
-5. [old ignore] For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
 
 ## Configure apache for PHP
 
@@ -318,4 +301,23 @@ Installation process completed! Cheers!
 	3. chown -R user:user patch/
 	4. composer patch-list - you will see the all patch list composer install (Patch - A "patch file" is a specific kind of file that contains code that is used to modify one or more existing files for a Drupal module. The "patch" command is a Linux command that performs the patching operation.)
 17. 
+# Old instructions 
+
+3. [old ignore] Setting up Lamp Installation
+	1. Follow these links: https://help.ubuntu.com/community/Tasksel
+	2. Using CLI: sudo tasksel install lamp-server
+4. [old ignore] Old PHP instructions
+ 	1. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
+        ```
+        sudo apt install php7.3-mcrypt 
+        ```
+	2. Note: For php7.4 use php7.4 instead of php7.3. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
+        ```
+        sudo add-apt-repository -y ppa:ondrej/php
+        sudo apt-get update
+        sudo apt-get install php7.3 libapache2-mod-php7.3
+        sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
+        ```
+5. [old ignore] For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
+
 ***
