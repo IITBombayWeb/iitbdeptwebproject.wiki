@@ -186,9 +186,7 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 ```
   composer create-project iitbombayweb/iitbdeptwebproject [projectname] [drupal distribution version]
 ```
-* (Projectname can be any custom project name)
-* (Get the latest drupal distribution version as mentioned on top of this document)
-* (Do not use square brackets when executing command)
+projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command
 
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
