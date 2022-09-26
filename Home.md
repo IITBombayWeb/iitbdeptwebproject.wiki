@@ -130,11 +130,15 @@
 ```
 sudo apt install composer
 ```
-2 Install drush
+2. Install drush
 ```
 composer global require drush/drush
 ```
-10. Composer installation
+3. Set path for drush sudo nano ~/.bashrc
+```
+export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
+``` 
+10.[old ignore] Composer installation
 	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
 	2. cd ~/
 	3. php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
@@ -154,7 +158,7 @@ composer global require drush/drush
 		1.composer config --global repo.packagist composer https://packagist.org
 	11. To update global composer dependencies [Not recommended for composer 2 and Drupal 9 release]
 		1. composer global update
-11. Drush installation
+11. [old ignore]Drush installation
 	1. composer global require drush/drush:8.*
 	2. sudo nano ~/.bashrc
 		```
@@ -164,6 +168,9 @@ composer global require drush/drush
 		(Use your own path if needed)
 	3. source ~/.bashrc
 	4. drush --version
+
+## Druapl+IITB theme installation
+
 12. Distribution Installation
 	1. Create mysql user for project and give permissions for project database
 		1. Create DB using root.(Only Admin can create this)
