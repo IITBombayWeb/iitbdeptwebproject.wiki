@@ -200,7 +200,7 @@ Clear cache of site to take effect
 ```
 9. (Recomnended) After site installation don’t forget to revert ownership
 ```
-sudo chown -R user:www-data /var/www/html/projectname/docroot
+sudo chown -R $USER:www-data /var/www/html/projectname/docroot
 ```
 Installation process completed! Cheers!
 
