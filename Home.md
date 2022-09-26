@@ -52,6 +52,7 @@
         sudo systemctl restart apache2
         ```
 2. Mysql installation needs some care. For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-22-04
+You must have created the root password of the MySQL server. Keep it safe, we will need it later.
 
 ## Configure apache for PHP
 
