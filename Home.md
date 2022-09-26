@@ -126,7 +126,14 @@
 	4. sudo systemctl restart apache2.service
 
 # Installing Composer and Drush (Supporting for tools of drupal)
-
+1. Install composer
+'''
+sudo apt install composer
+'''
+2 Install drush
+'''
+composer global require drush/drush
+'''
 10. Composer installation
 	1. https://getcomposer.org/download/ [Follow step from b to d to this link]
 	2. cd ~/
