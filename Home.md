@@ -185,6 +185,8 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 3. Install IITB project
 ```
   composer create-project iitbombayweb/iitbdeptwebproject [projectname] [drupal distribution version]
+  cd [projectname]
+  composer update
 ```
 projectname can be any custom project name. Get the latest drupal distribution version as mentioned on top of this document. Do not use square brackets when executing command
 
