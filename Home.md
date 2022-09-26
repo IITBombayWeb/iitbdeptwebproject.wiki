@@ -108,7 +108,9 @@
 	6. Test index.php, Go to URL http://localhost/index.php
 	7. Check PHP Version [Web Server php Version]
 
-# Installing Composer and Drush (Supporting for tools of drupal)
+# Installing Composer and Drush
+Composer and Drush are supporting tools of Drupal
+
 1. Install composer
 ```
 sudo apt install composer
