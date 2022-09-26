@@ -56,8 +56,11 @@
 ## Configure apache for PHP
 
 1. Set FPM using virtual host
-	1. sudo nano /etc/apache2/sites-available/000-default.conf
-		Add this after Document Root
+	1. Edit /etc/apache2/sites-available/000-default.conf
+        ``` 
+        sudo nano /etc/apache2/sites-available/000-default.conf
+        ```
+	Add this after Document Root
         ```
         <Directory /var/www/html>
             Options -Indexes +FollowSymLinks +MultiViews
