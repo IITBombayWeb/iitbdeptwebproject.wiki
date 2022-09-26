@@ -236,6 +236,10 @@ Insert the following code in the file
 ```
 The above modification is for testing only on the local machine.
 
+7. Access www.[projectname].com on your browser, follow the instructions that will be provided and complete the installation procedure.
+	1. While installing you will be  asked for DB name, DB username and DB password.
+	3. Finally it will ask for site name, email, admin user name & admin pass
+
 4. [old ignore] php7.3 /usr/local/bin/composer create-project iitbombayweb/iitbdeptwebproject [projectname] [distribution_version]
 		1. (Note : After Sometime It may ask to enter a token before continuing further. Follow this link to create your token https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line)
 		2. (One must have github account for creating token)
@@ -271,10 +275,7 @@ The above modification is for testing only on the local machine.
 		2. sudo chown -R user:www-data docroot/sites/default/private
 		3. sudo chmod -R 775 docroot/sites/default/private
 		4. sudo chmod -R g+s docroot/sites/default/private
-	19. Access the website on your browser, follow instructions which will be provided and complete installation procedure.
-		1. www.projectname.com
-		2. While installing you will be  asked for DB name, DB username and DB password.
-		3. Finally it will ask for site name, email, admin user name & admin pass
+	19. 
 	20. Add this line in settings.php
 		1. nano docroot/sites/default/settings.php
 			```
