@@ -78,12 +78,12 @@
         </FilesMatch>
         ```
 	2. sudo systemctl restart apache2.service
-	3. Note: Similar Procedure can be followed for setting up php7.4-fpm.Only replace sethandler line with 
-		```
-        SetHandler "proxy:unix:/var/run/php/php7.4-fpm.sock|fcgi://localhost"
+	3. Note: Similar Procedure can be followed for setting up phpX.Y-fpm. Only replace sethandler line with 
+        ```
+        SetHandler "proxy:unix:/var/run/php/phpX.Y-fpm.sock|fcgi://localhost"
         ```
 	4. In case If fpm service is not running,We might have to start it with
-		1. sudo service php7.x-fpm start
+		1. sudo service php8.1-fpm start
 8. Test FPM using php info function
 	1. cd /var/www/html
 	2. sudo mv index.html index.html.default
