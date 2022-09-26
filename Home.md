@@ -33,10 +33,7 @@
 
 ## Installing Aapache, PhP, and MySQL on Linux (LAMP) 
 
-1. Setting up Lamp Installation [Remove instruction]
-	1. Follow these links: https://help.ubuntu.com/community/Tasksel
-	2. Using CLI: sudo tasksel install lamp-server
-2. Please follow link to install PHP, FPM, and PHP modules
+1. Please follow link to install PHP, FPM, and PHP modules
 	1. Install basic packages
         ```
         sudo apt update
@@ -65,7 +62,10 @@
         sudo apt-get install php7.3 libapache2-mod-php7.3
         sudo apt-get install php7.3-{fpm,cli,common,curl,json,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
         ```
-3. (Optional) For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
+2. (Optional) For Mysql Secure Installation follow this link https://www.digitalocean.com/community/tutorials/how-to-install-mysql-on-ubuntu-18-04
+3. [Old instruction ignore] Setting up Lamp Installation
+	1. Follow these links: https://help.ubuntu.com/community/Tasksel
+	2. Using CLI: sudo tasksel install lamp-server
 
 ## Configure apache for PHP
 
