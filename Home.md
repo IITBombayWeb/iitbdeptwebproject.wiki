@@ -60,7 +60,7 @@
         ``` 
         sudo nano /etc/apache2/sites-available/000-default.conf
         ```
-	Add this after Document Root
+	2. Add this after Document Root
         ```
         <Directory /var/www/html>
             Options -Indexes +FollowSymLinks +MultiViews
@@ -73,16 +73,18 @@
             SetHandler "proxy:unix:/var/run/php/php8.1-fpm.sock|fcgi://localhost"
         </FilesMatch>
         ```
-	2. Restart apache
+	3. Restart apache
         ```
         sudo systemctl restart apache2
         ```
-	3. Note: Similar Procedure can be followed for setting up phpX.Y-fpm. Only replace sethandler line with 
+	4. Note: Similar Procedure can be followed for setting up phpX.Y-fpm. Only replace sethandler line with 
         ```
         SetHandler "proxy:unix:/var/run/php/phpX.Y-fpm.sock|fcgi://localhost"
         ```
-	4. In case If fpm service is not running,We might have to start it with
-		1. sudo service php8.1-fpm start
+	5. In case If fpm service is not running,We might have to start it with
+        ```
+        sudo service php8.1-fpm start
+        ```
 2. Test FPM using php info function
 	1. Move existing index.html 
         ```
