@@ -24,7 +24,7 @@
 
 1. Install basic apt packages
    ```
-   sudo apt-get install zip unzip
+   sudo apt install zip unzip
    ```
 2. Setting up Lamp Installation [Remove instruction]
 	1. Follow these links: https://help.ubuntu.com/community/Tasksel
