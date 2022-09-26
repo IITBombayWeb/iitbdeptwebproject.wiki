@@ -122,10 +122,6 @@ composer global require drush/drush
 
 ## Druapl+IITB theme installation
 
-1. [old ignore] Create mysql user for project and give permissions for project database
-     1. Create DB using root.(Only Admin can create this)
-     2. grant all privileges on DBName.* to USERNAME@localhost identified by 'PASSWORD';
-     3. flush privileges;
 2. If new VM then change html folder permission
 ```
   cd /var/www/
@@ -331,4 +327,10 @@ export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 		3. sudo chmod -R 775 docroot/sites/default/private
 		4. sudo chmod -R g+s docroot/sites/default/private
 	19. 
+
+
+1. [old ignore] Create mysql user for project and give permissions for project database
+     1. Create DB using root.(Only Admin can create this)
+     2. grant all privileges on DBName.* to USERNAME@localhost identified by 'PASSWORD';
+     3. flush privileges;
 ***
