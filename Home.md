@@ -193,6 +193,10 @@ projectname can be any custom project name. Get the latest drupal distribution v
 cd [projectname]
 composer update
 sudo chown -R www-data:www-data docroot/
+sudo mkdir docroot/sites/default/private
+sudo chown -R $USER:www-data docroot/sites/default/private
+sudo chmod -R 775 docroot/sites/default/private
+sudo chmod -R g+s docroot/sites/default/private
 ```
 During update, if notification comes for “Discard changes [y,n,v,d,s,?]?” then press “y”.
 
