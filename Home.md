@@ -20,20 +20,22 @@
 ### Drush Version: 8.3.3<br/>
 ### Distribution Release Version: ~9.3.0 (Latest)<br/>
 ------------------------------------------------------------------------------------------------
-## Installing Aapache, PhP, and MySQL on Linux (LAMP) 
-
+## Basic setup
 1. Install basic apt packages
    ```
    sudo apt install zip unzip
    ```
-2. Setting up Lamp Installation [Remove instruction]
-	1. Follow these links: https://help.ubuntu.com/community/Tasksel
-	2. Using CLI: sudo tasksel install lamp-server
 3. To check Linux version
 	1. lsb_release -a
 4. For Internet connection
 	1. sudo apt-get install w3m
 	2. w3m internet.iitb.ac.in (Login with your Ldap credentials)
+
+## Installing Aapache, PhP, and MySQL on Linux (LAMP) 
+
+2. Setting up Lamp Installation [Remove instruction]
+	1. Follow these links: https://help.ubuntu.com/community/Tasksel
+	2. Using CLI: sudo tasksel install lamp-server
 5. Please follow link to install PHP, FPM, and PHP modules
 	1. Install basic packages
         ```
