@@ -134,7 +134,7 @@ sudo apt install composer
 ```
 composer global require drush/drush
 ```
-3. Set path for drush sudo nano ~/.bashrc
+3. [old ignore] Set path for drush sudo nano ~/.bashrc
 ```
 export PATH="$HOME/.config/composer/vendor/drush/drush:$PATH"
 ``` 
