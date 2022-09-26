@@ -48,15 +48,15 @@
         sudo apt install php8.1 libapache2-mod-php8.1
         sudo apt install php8.1-{fpm,cli,common,curl,bcmath,bz2,intl,gd,mbstring,mysql,zip,imagick,xml,zip,ldap,gettext,opcache}
         ```
-	3. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
-        ```
-        sudo apt install php7.3-mcrypt 
-        ```
-	4. Setup PHP and restart Apache service 
+	3. Setup PHP and restart Apache service 
         ```
         sudo a2enmod actions fcgid alias proxy_fcgi rewrite setenvif php8.1
         sudo systemctl restart apache2.service
-        ``` 
+        ```
+ 	4. Only needed for older versions (Not required, mcrypt is not required in PHP 7.2+)
+        ```
+        sudo apt install php7.3-mcrypt 
+        ```
 	5. Note: For php7.4 use php7.4 instead of php7.3. Reference: https://tecadmin.net/install-apache-php-fpm-ubuntu-18-04/
         ```
         sudo add-apt-repository -y ppa:ondrej/php
