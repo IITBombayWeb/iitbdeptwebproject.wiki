@@ -111,7 +111,7 @@ You must have created the root password of the MySQL server. Keep it safe, we wi
 # Installing Composer and Drush
 Composer and Drush are supporting tools of Drupal
 
-1. Install composer
+1. Install composer (Follow instruction from https://getcomposer.org/download/)
 ```
 sudo apt install composer
 ```
